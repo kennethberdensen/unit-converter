@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Convert length, weight, temperature and volume units instantly.">
+  <title>Unit Converter</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Cpath d='M7 12h16l-4-4M25 20H9l4 4' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <main class="container py-4 py-md-5">
+    <header class="text-center mb-4">
+      <h1 class="h2 fw-bold mb-1">Unit Converter</h1>
+      <p class="text-secondary mb-0">Length, weight, temperature and volume, converted as you type.</p>
+    </header>
+
+    <section class="card converter-card mx-auto" aria-label="Converter">
+      <div class="card-body p-3 p-md-4">
+        <div class="category-tabs mb-4" role="group" aria-label="Category">
+          <button type="button" class="btn" data-category="length">Length</button>
+          <button type="button" class="btn" data-category="weight">Weight</button>
+          <button type="button" class="btn" data-category="temperature">Temperature</button>
+          <button type="button" class="btn" data-category="volume">Volume</button>
+        </div>
+
+        <noscript>
+          <p class="alert alert-warning">Please enable JavaScript to use the converter.</p>
+        </noscript>
+
+        <form id="converter-form" novalidate>
+          <div class="row g-2 g-md-3 align-items-start">
+            <div class="col-12 col-md">
+              <label for="from-value" class="form-label fw-semibold">From</label>
+              <input type="text" id="from-value" class="form-control form-control-lg mb-2"
+                     placeholder="Enter a value" autocomplete="off" spellcheck="false"
+                     aria-describedby="error-message">
+              <select id="from-unit" class="form-select" aria-label="Convert from unit"></select>
+            </div>
+
+            <div class="col-12 col-md-auto text-center swap-column">
+              <button type="button" id="swap-button" class="btn btn-outline-primary swap-button"
+                      title="Swap units" aria-label="Swap units">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4"/>
+                </svg>
+              </button>
+            </div>
+
+            <div class="col-12 col-md">
+              <label for="to-value" class="form-label fw-semibold">To</label>
+              <input type="text" id="to-value" class="form-control form-control-lg mb-2 result"
+                     placeholder="Result" readonly>
+              <select id="to-unit" class="form-select" aria-label="Convert to unit"></select>
+            </div>
+          </div>
+
+          <p id="error-message" class="text-danger small mt-2 mb-0" role="alert"></p>
+        </form>
+
+        <p id="summary" class="summary mt-3 mb-0" aria-live="polite"></p>
+
+        <p id="volume-note" class="small text-secondary mt-3 mb-0 d-none">
+          Gallons: US liquid = 3.785411784 L, Imperial = 4.54609 L.
+          Cups: US customary = 236.5882365 mL, metric = 250 mL.
+          Fluid ounce, pint and quart are US liquid measures.
+        </p>
+
+        <div class="text-end mt-3">
+          <button type="button" id="clear-button" class="btn btn-light border">Clear</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="text-center text-secondary small mt-4">
+      Results are rounded to 10 significant digits.
+    </footer>
+  </main>
+
+  <script src="js/converter.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
